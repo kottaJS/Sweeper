@@ -1,0 +1,15 @@
+# Build & IDE temporary outputs
+bin/
+obj/
+src/obj/
+src/bin/
+*.user
+*.suo
+*.pdb
+.vs/
+.vscode/
+scratch/
+
+# Legacy / temporary binary copies (repo ships Sweeper.exe)
+AgressiveOptimizer.exe
+*_*.exe

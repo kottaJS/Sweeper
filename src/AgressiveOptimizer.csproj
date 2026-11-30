@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{47E1428D-3184-4F98-8FEE-9BD92E87CB31}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>AgressiveOptimizer</RootNamespace>
+    <AssemblyName>Sweeper</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\assets\icons\Sweeper.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Core\NativeMethods.cs" />
+    <Compile Include="Core\MemoryEngine.cs" />
+    <Compile Include="Core\AppSettings.cs" />
+    <Compile Include="Core\SoundEffects.cs" />
+    <Compile Include="Localization\ILanguage.cs" />
+    <Compile Include="Localization\I18n.cs" />
+    <Compile Include="Localization\SpanishLanguage.cs" />
+    <Compile Include="Localization\EnglishLanguage.cs" />
+    <Compile Include="Localization\PortugueseLanguage.cs" />
+    <Compile Include="Localization\JapaneseLanguage.cs" />
+    <Compile Include="Localization\KoreanLanguage.cs" />
+    <Compile Include="Localization\ChineseLanguage.cs" />
+    <Compile Include="UI\TrayManager.cs" />
+    <Compile Include="UI\ModernControls.cs" />
+    <Compile Include="UI\ThemeManager.cs" />
+    <Compile Include="UI\WatermarkPanel.cs" />
+    <Compile Include="UI\SettingsForm.cs" />
+    <Compile Include="UI\MainForm.cs" />
+    <Compile Include="UI\MainForm.Designer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\assets\icons\Sweeper.ico">
+      <Link>Sweeper.ico</Link>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
